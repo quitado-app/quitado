@@ -1,41 +1,54 @@
 # Quitado
 
-Open-source, non-custodial USDC/USDT invoicing on Solana for Brazilian freelancers.
-
-> **Status: early development, not ready for production use.** The core, storage, payment detection
-> and the web app work and are tested (including against a real devnet). The owner can download
-> the paid invoices as a CSV file for an accountant (amounts in the token, no tax calculation). The
-> Brazilian tax layer (exchange-rate references, tax rules) is planned and not built yet.
+**Bill your clients abroad in USDC or USDT, and the money lands straight in your own wallet.**
+Open source, non-custodial, no fee, on Solana. Made for Brazilian freelancers.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/quitado)
 
-You can run your own instance on Railway with one click, or on any server with Docker (see below).
+## The problem
 
-## At a glance
+A Brazilian freelancer paid by a client abroad usually loses part of every payment to transfer fees
+and exchange spreads, and waits days for the money to arrive. Stablecoins on Solana make the payment
+itself cheap and fast. What is still missing is everything around it: a proper invoice to send, a
+way to know when it was paid, and a clean record to give the accountant.
 
-- **What it is:** a way for a freelancer paid from abroad to bill in USDC or USDT on Solana. You send
-  a link, the client pays from their wallet, the invoice marks itself as paid and a PDF receipt is
-  issued. Quitado never holds the money or the keys and charges no fee. It runs on Solana mainnet.
-- **New in the Dev3pack hackathon (27 to 29 November 2026):** a CSV export of paid invoices for the
-  accountant, a public page that re-checks a payment on the Solana blockchain, and a link-preview
-  image for the site. The full list, with its pull requests, is in
-  [During the hackathon](#during-the-hackathon-27-to-29-november); the state before it is the git
-  tag [`pre-hackathon`](https://github.com/quitado-app/quitado/tree/pre-hackathon).
-- **See it working:** the home page is [quitado.finance](https://quitado.finance). The author's own
-  instance runs at `pay.quitado.finance`: its owner area needs the owner's secret, but payment pages
-  and the `/verify` page are public. To run your own in a few minutes, use the Railway button above
-  and the [step-by-step guide in Portuguese](docs/pt-BR/railway.md).
-- **Honest status:** early stage. There are no customers yet, and the Brazilian tax layer is planned,
-  not built.
+## What Quitado does
 
-## What it is
+1. **You create an invoice** (client, description, amount in USDC or USDT) and get a payment link.
+2. **Your client pays** from any Solana wallet, with a button or a QR code. No account is needed on
+   their side.
+3. **The invoice marks itself as paid** once the payment is final on the blockchain, usually within
+   15 to 40 seconds, and a PDF receipt is issued. Anyone can re-check the payment on a public
+   `/verify` page, and you can export your paid invoices as a CSV file for your accountant.
 
-You create an invoice, send your client a link, and the client pays from any Solana wallet by
-scanning a QR code. The money goes straight to your own wallet: Quitado never holds funds or private
-keys, takes no fee, and needs no account, only a wallet address. The app notices the payment on
-chain and marks the invoice as paid.
+The money never passes through Quitado. It goes from your client's wallet to yours: Quitado never
+holds funds or private keys, takes no fee, and needs no account, only a wallet address.
 
-You run your own instance (one owner per instance). There is no hosted service.
+## Who it is for, and what it is not
+
+- **For:** freelancers and small studios in Brazil who are paid by clients abroad and are
+  comfortable receiving USDC or USDT.
+- **Self-hosted:** each freelancer runs their own copy (one owner per instance), with one click on
+  Railway or with Docker on any server. There is no hosted service, no company in the middle and no
+  platform fee. The trade-off is that you set it up once. Step-by-step guides in Portuguese:
+  [Railway](docs/pt-BR/railway.md) and [quick guide](docs/pt-BR/guia-rapido.md).
+- **Not yet:** the Brazilian tax layer (value in reais with the central bank's exchange rate, tax
+  reports) is planned and **not built**. Quitado does not convert to reais and gives no tax advice.
+
+## Status, honestly
+
+Early stage, not ready for production use. The core, storage, payment detection and the web app work
+and are tested, including against a real devnet. Quitado has been live on Solana mainnet since 4
+November 2026 (the author's own instance is `pay.quitado.finance`). There are **no customers yet**:
+the only payments so far are the author's own tests, and the first beta testers are just starting.
+
+**See it:** the home page is [quitado.finance](https://quitado.finance). On `pay.quitado.finance`
+the owner area needs the owner's secret, but payment pages and the `/verify` page are public.
+
+**Hackathon:** Quitado was started on 1 November 2026, before the Dev3pack Global Hackathon (27 to 29
+November 2026). What was done before and what was added during it is listed in
+[Hackathon](#hackathon-what-was-done-before-and-what-is-new); the state before it is the git tag
+[`pre-hackathon`](https://github.com/quitado-app/quitado/tree/pre-hackathon).
 
 ## How it works
 
