@@ -12,6 +12,6 @@
   "devDependencies": {
     "@solana-program/memo": "0.11.2",
     "@solana-program/token": "0.12.0",
-    "@solana/pay": "1.0.26"
+    "@solana/pay": "1.2.0"
   }
 }
